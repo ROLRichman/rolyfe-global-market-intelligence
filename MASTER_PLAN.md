@@ -1,0 +1,37 @@
+# RO’Lyfe Global Market Intelligence™ — master development handoff
+
+Status: initial foundation; credentials reported saved by owner, integrations untested.
+Primary purpose: news-first market research, education, and conditional paper execution. No live broker orders.
+Existing Personal Trading Desk remains unchanged until shared components are tested and released separately.
+
+## Shared backend
+Supabase project ROLyfe-Trading-Intelligence-Classroom. Existing active functions: market-data, market-data-status, futures-market-data, rol-trading-ai, rol-page-ai, rol-page-translate. Inspect contracts, authorization, quotas and provider entitlements before reuse. Never publish secrets or private classroom links. New government adapter must use server-side keys, authenticated/rate-limited requests, allowlisted routes, caching, bounded requests, source timestamps and safe errors. Validate eight sources independently; distinguish configured, verified, stale, unavailable.
+
+| Source | Access | Purpose |
+|---|---|---|
+| FDIC | FDIC_API_KEY (owner reported saved) | institutions, locations, history, financials, summary, failures, sod, demographics |
+| FRED | FRED_API_KEY | rates, inflation, reserves, dollar, financial stress |
+| Treasury Fiscal Data | Open | gold reserves, debt, cash flows |
+| NY Fed Markets | Open | repo, SOFR, liquidity |
+| SEC EDGAR | Open; identifying user-agent | filings, company facts, ticker mapping |
+| CFTC COT | Open; optional token | category-specific futures long/short positioning, bank participation |
+| EIA | EIA_API_KEY | energy supply, inventories, electricity |
+| BLS | BLS_API_KEY | CPI, PPI, payrolls, wages, employment |
+No secret values in repository. Gemini availability/model/quotas must be verified before integration; AI explains sourced data and deterministic calculations, never invents prices or signals.
+
+## Interface and features
+- News first: TradingView Top Stories, technical ratings (Strong Sell/Sell/Neutral/Buy/Strong Buy), calendar, Schwab Network and approved financial/real-estate video embeds above charts. Lazy load collapsibles; direct link fallback. Keep media, sports, radio, Mister L, reading and games optional, collapsed. No child branding. Floating movable radio, minimal bottom navigation, left navigation drawer, right scanner drawer, back-to-top, focus/zoom, landscape, tablet, desktop, fullscreen. Clearly highlighted inputs, calculated outputs, touch-to-explain, text-to-speech, translation and audio controls.
+- Preserve exact existing 126-symbol library before expanding to 100 stock/ETF + 50 crypto. Separate banks, regional banks, financial ETFs, dollar, metals, Treasury, liquidity, AI, energy, volatility, futures and COT watchlists. Verify symbol mappings. Classroom resources private; CME FedWatch, AAII, Cboe, CFTC, FINRA research links.
+- Symbol selection drives quote, source-specific news, technical rating, corporate research, two selectable charts (TradingView embed and native RL). Chart A/B or sync. User-controlled zoom, pan, crosshair, full-screen, reset. Distinguish live/delayed/stale/illustrative.
+- Import and verify existing RL Pullback logic from Personal Desk; preserve EMA 5/10/20/40/50/200, HMA32, VWAP, RSI, MACD, Stoch. Proposed 14 groups also include SMA, CCI, ATR, volume/RVOL, support/resistance, squeeze momentum, Fibonacci. Confirm exact formulas and additional presets rather than substituting unapproved signals.
+- Execution planner: bullish, bearish, wait; show conditional entry, stop, targets, position sizing, invalidation, 1R/2R and runner. Stop distance 1/2/3/5/7/10/15/20/25/30% separate from account risk. Tap RL signal for explanation, automatically navigate to chart. Hypothetical future-space overlay, not predicted candles. Paper only. Historical play/pause/rewind/fast-forward/step, speed/date, no look-ahead, ambiguous same-bar fills flagged, fees and slippage. Asset-specific sizing for options, futures, crypto.
+- Public audience sections: traders, investors, contractors, real estate investors, entrepreneurs, auction buyers, affiliate marketers, technology learners, readers and partners. Consultation first, preliminary underwriting, strategy, documents, lender placement; final approval by lender. Owner-provided audio and verified booking links only.
+- Atlas contextual help and local fallback; Gemini server-side if configured. Shared versioned components, preserve personal workspace/authentication, no private data on public page. Regression test both before rollout.
+
+## Release gates
+1. Initial responsive navigation and research directory.
+2. Verify government API adapters and timestamped results.
+3. Import verified existing watchlists and chart contracts; confirm licensed historical candle feed.
+4. Implement and test actual RL, replay, execution and scanner workflow.
+5. Integrate news, media, contextual Atlas/Gemini and consultation sections.
+6. Mobile/tablet/desktop/device checks, data entitlement/security audit, release to both workspaces with rollback.
