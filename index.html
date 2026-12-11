@@ -42,4 +42,4 @@ const guide={fdic:"FDIC reports assets, deposits, loans, capital, and historical
 const sourceKeys=['fdic','fred','treasury','repo','sec','cftc','eia','bls'];document.querySelectorAll('#sources .source').forEach((node,i)=>{const b=document.createElement('button');b.textContent='Explain source';b.onclick=()=>showInfo(node.querySelector('h3').textContent,guide[sourceKeys[i]]);node.append(b)});
 chartWidget();
 function calc(){const e=Number($('entry').value),p=Number($('stop').value)/100,d=Number($('direction').value),fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:8});$('result').textContent=e>0&&Number.isFinite(e)?'Stop $'+fmt(e-d*e*p)+' · 1R $'+fmt(e+d*e*p)+' · '+(window.gmiTargetR||2)+'R $'+fmt(e+(window.gmiTargetR||2)*d*e*p):'Enter a positive hypothetical price.'}for(const id of ['entry','stop','direction'])$(id).addEventListener('input',calc);calc();
-</script><script src="workspace-extras.js?v=0.5"></script><script type="module" src="intelligence.js?v=0.5.3"></script></body></html>
+</script><script src="workspace-extras.js?v=0.5.3"></script><script type="module" src="intelligence.js?v=0.5.3"></script></body></html>
